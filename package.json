@@ -1,0 +1,27 @@
+{
+  "name": "nebula-gambit",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Photorealistic 3D browser chess with rigged 3D hand, Stockfish 19 WASM coaches, Chess.com V2 live move evaluation, and PeerJS P2P multiplayer.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:rules": "npx tsx scripts/test-rules-and-eval.mjs",
+    "test:elo": "node scripts/benchmark-elo.mjs"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "peerjs": "^1.5.5",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.184.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}
