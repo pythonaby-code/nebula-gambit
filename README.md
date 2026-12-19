@@ -11,7 +11,7 @@ Photorealistic browser 3D chess built with **Three.js (WebGL2)**, **chess.js**, 
   - `1320–3190 Elo`: `UCI_LimitStrength=true` + `UCI_Elo` (Marcus 1500, Elena 1850, Viktor 2200, GM Kai 2650)
   - `Max`: Unrestricted Stockfish 19 (Astra 3200)
 - **Live Move Evaluation (Classification V2):** Dedicated analysis Stockfish Web Worker evaluates every move right after it is played with Elo-adjusted Expected Points, gentle thresholds for lower ratings, opening book detection (~110 ECO lines), **Brilliant!!**, **Great!**, **Best**, **Excellent**, **Good**, **Book**, **Tricky**, **Inaccuracy?!**, **Mistake?**, **Miss**, and **Blunder??**, plus end-of-game **Accuracy %**, interactive **SVG Evaluation Graph**, and **PGN copy/download**.
-- **1×1 Online Multiplayer (WebRTC P2P):** Room code and shareable `?room=CODE` invite link via PeerJS with dual-side `chess.js` validation, clocks, draw offers, resign, rematch with color swap, live chat, and auto-reconnect state sync.
+- **1×1 Online Multiplayer (WebRTC P2P + Multi-Broker Failover):** Room code and shareable `?room=CODE` invite link via **PeerJS** + parallel native **WebRTC** signaling and encrypted **WSS relay fallback** (`broker.emqx.io` + `broker.hivemq.com`) — keeps working even when `0.peerjs.com` is blocked or behind strict mobile NATs. Includes dual-side `chess.js` validation, clocks, draw offers, resign, rematch with color swap, live chat, and auto-reconnect state sync.
 - **Themes, Localization & Audio:** Instant Light/Dark/System theme switching (UI + HDRI + lights + materials), RU/EN live toggle, procedural Web Audio API sound effects with volume/mute controls.
 
 ## Quick Start

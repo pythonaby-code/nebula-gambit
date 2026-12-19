@@ -344,6 +344,7 @@ class NebulaGambitApp {
       getTheme: () => this.resolvedTheme,
       getPlayerColor: () => this.playerColor,
       getRoomCode: () => this.mp.getRoomCode(),
+      getTransport: () => this.mp.getTransportLabel(),
       getEngineStatus: () => ({ botReady: this.botReady, evalReady: this.evalReady }),
       setCamera: (x: number, y: number, z: number) => {
         this.scene3d.setMenuOrbit(false);
@@ -956,7 +957,12 @@ class NebulaGambitApp {
 
     this.ui.update({
       mpStatus: status,
-      mpError: detail === 'ROOM_TIMEOUT' ? i18n.t.multiplayer.errorRoomUnavailable : '',
+      mpError:
+        detail === 'ROOM_TIMEOUT'
+          ? i18n.t.multiplayer.errorRoomUnavailable
+          : detail === 'SIGNALING_UNAVAILABLE'
+            ? i18n.t.multiplayer.errorPeerFailed
+            : '',
     });
   }
 
